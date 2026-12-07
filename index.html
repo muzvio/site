@@ -82,7 +82,10 @@ nav .pill{font-size:14px;padding:11px 18px;min-height:44px}
 .fc{border-top:1px solid var(--line);padding-top:24px}
 .fc .n{font-family:"Space Mono",monospace;color:var(--lime);font-size:13px;letter-spacing:.2em;margin-bottom:14px}
 .fc h3{font-size:28px;font-weight:700;margin-bottom:12px}
-.fc{background:var(--card);border-top:0;border-radius:18px;padding:28px}
+.fc{background:var(--card);border-top:0;border-radius:18px;padding:0 0 28px;overflow:hidden}
+.fc h3,.fc p{padding:0 28px}
+.fc-img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:24px}
+@media (max-width:900px){.fc-img{aspect-ratio:4/3}}
 .fc p{margin:0;font-size:17px;line-height:1.6}
 
 /* experiences – full-bleed */
@@ -107,9 +110,11 @@ nav .pill{font-size:14px;padding:11px 18px;min-height:44px}
 /* about */
 .ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
 @media (max-width:900px){.ab{grid-template-columns:1fr}}
-.ab-q{font-size:clamp(40px,5.5vw,80px);line-height:1.02;font-weight:700;letter-spacing:-.02em;margin:0;position:sticky;top:40px}
+.ab-side{position:sticky;top:40px}
+.ab-q{font-size:clamp(40px,5.5vw,80px);line-height:1.02;font-weight:700;letter-spacing:-.02em;margin:0}
+.ab-img{display:block;width:100%;max-width:560px;aspect-ratio:4/3;object-fit:cover;object-position:30% 40%;border-radius:18px;margin-top:36px}
 .ab-q em{font-style:normal;color:var(--lime)}
-@media (max-width:900px){.ab-q{position:static}}
+@media (max-width:900px){.ab-side{position:static}}
 .ab-txt p{margin:0 0 18px;font-size:18px;line-height:1.7;color:var(--mut);max-width:620px}
 .ab-txt a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lime)}
 .ab-txt .ab-end{margin-top:36px;font-size:clamp(24px,2.4vw,32px);line-height:1.25;font-weight:700;color:var(--ink)}
@@ -222,9 +227,9 @@ footer nav{gap:12px 22px;font-size:14px;flex-wrap:wrap}
 <section id="performance" class="sec"><div class="wrap">
 <div class="head"><div><div class="kick">Performance</div><h2>Performance</h2></div><p>From a club booth to a quiet afternoon with a book. Each one built around original music.</p></div>
 <div class="fmt">
-<div class="fc"><h3>DJ sets</h3><p class="muted">Progressive house and progressive breaks, from warm-up to closing. All-original sets on request.</p></div>
-<div class="fc"><h3>Live Acts</h3><p class="muted">MUZVIO tracks taken apart and rebuilt on stage. Same songs, new shapes, never played the same way twice.</p></div>
-<div class="fc"><h3>Reading Raves</h3><p class="muted">Bring a book, put the phone away. People read together while a slow, deep set plays underneath. Quiet, but still a rave.</p></div>
+<div class="fc"><img class="fc-img" src="img/perf-dj.jpg" alt="MUZVIO playing a DJ set outdoors, reaching out to the crowd" loading="lazy" style="object-position:55% 40%"><h3>DJ sets</h3><p class="muted">Progressive house and progressive breaks, from warm-up to closing. All-original sets on request.</p></div>
+<div class="fc"><img class="fc-img" src="img/perf-live.jpg" alt="MUZVIO performing a live set with a controller and mixer" loading="lazy" style="object-position:50% 45%"><h3>Live Acts</h3><p class="muted">MUZVIO tracks taken apart and rebuilt on stage. Same songs, new shapes, never played the same way twice.</p></div>
+<div class="fc"><img class="fc-img" src="img/perf-reading.jpg" alt="MUZVIO behind the decks in a gallery space" loading="lazy" style="object-position:30% 50%"><h3>Reading Raves</h3><p class="muted">Bring a book, put the phone away. People read together while a slow, deep set plays underneath. Quiet, but still a rave.</p></div>
 </div>
 <div class="btns"><a class="pill lime" href="mailto:sam@muzvio.com?subject=Booking%20request">Book a set</a><a class="pill ghost" href="https://www.instagram.com/muzvio/">Upcoming dates on Instagram</a></div>
 </div></section>
@@ -246,7 +251,7 @@ footer nav{gap:12px 22px;font-size:14px;flex-wrap:wrap}
 </section>
 
 <section id="about" class="sec"><div class="wrap ab">
-<p class="ab-q">Regular guy doing <em>irregular</em> music.</p>
+<div class="ab-side"><p class="ab-q">Regular guy doing <em>irregular</em> music.</p><img class="ab-img" src="img/about-sam.jpg" alt="Sam (MUZVIO) at his desk with an Ableton Push and a laptop" loading="lazy"></div>
 <div class="ab-txt">
 <div class="kick">About</div>
 <p>I’m Sam, a music producer from Debrecen, Hungary. A fairly ordinary guy with a family, a small business and a curiosity for sound that has been with me since 2009.</p>
