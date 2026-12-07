@@ -107,7 +107,7 @@ img{display:block;max-width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
 h1,h2,h3,h4{margin:0}
 h2{font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.01em}
-.kick{font-family:"Space Mono",monospace;color:var(--lime);font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:16px}
+.kick{font-weight:600;color:var(--lime);font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:16px}
 .muted{color:var(--mut)}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;padding:14px 24px;border-radius:999px;border:1px solid transparent;cursor:pointer;font-family:inherit;line-height:1.2;min-height:48px}
 .pill.lime{background:var(--lime);color:var(--bg)}.pill.lime:hover{background:#dbff4d;color:var(--bg)}
@@ -139,17 +139,17 @@ nav .pill{font-size:14px;padding:11px 18px;min-height:44px}
 @media (max-width:860px){.eq{justify-content:flex-start;height:80px}}
 .cred{font-size:18px;line-height:1.65;max-width:720px;margin:0 0 28px}
 .tl{border-left:3px solid var(--lime);padding:4px 0 4px 20px;margin:0 0 44px;max-width:720px}
-.tl .a{font-family:"Space Mono",monospace;font-size:14px}
+.tl .a{font-weight:600;font-size:14px}
 .tl .b{color:var(--dim);font-size:15px;margin-top:10px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:16px}
 .stat{background:var(--card);border-radius:18px;padding:26px}
 .stat .n{font-weight:700;font-size:56px;line-height:1;color:var(--lime)}
-.stat .l{display:block;font-family:"Space Mono",monospace;font-size:12px;color:var(--dim);margin-top:14px;line-height:1.5}
-.proof{display:inline-block;font-family:"Space Mono",monospace;font-size:13px;margin:8px 0 44px;text-decoration:none}
+.stat .l{display:block;font-weight:600;font-size:12px;color:var(--dim);margin-top:14px;line-height:1.5}
+.proof{display:inline-block;font-weight:600;font-size:13px;margin:8px 0 44px;text-decoration:none}
 .disc{list-style:none;margin:0 0 36px;padding:0}
 .disc li{display:flex;gap:20px;padding:16px 0;border-top:1px solid var(--line);font-size:16px;color:var(--mut)}
 .disc li:last-child{border-bottom:1px solid var(--line)}
-.disc .y{font-family:"Space Mono",monospace;font-size:13px;color:var(--dim);flex:none;width:48px;padding-top:2px}
+.disc .y{font-weight:600;font-size:13px;color:var(--dim);flex:none;width:48px;padding-top:2px}
 .disc strong{color:var(--ink);font-weight:600}
 .disc a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}.disc a:hover{color:var(--lime);border-color:var(--lime)}
 .tags{display:flex;flex-wrap:wrap;gap:10px}
@@ -168,22 +168,22 @@ nav .pill{font-size:14px;padding:11px 18px;min-height:44px}
 .dots button{width:28px;height:28px;border:0;background:none;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
 .dots button:before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(242,238,248,.25)}
 .dots button.on:before{background:var(--lime);transform:scale(1.3)}
-.cad{display:block;font-family:"Space Mono",monospace;font-size:13px;color:var(--lime);margin:-20px 0 28px}
+.cad{display:block;font-weight:600;font-size:13px;color:var(--lime);margin:-20px 0 28px}
 .mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border-radius:18px;overflow:hidden}
 .mod{background:var(--card);padding:26px 24px}
-.mod h4{font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-bottom:10px;font-weight:400}
+.mod h4{font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-bottom:10px;}
 .mod p{margin:0;font-size:16px;color:var(--mut)}
 .price{background:linear-gradient(150deg,#2a2140 0%,var(--card) 70%);border-radius:22px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 @media (max-width:760px){.price{grid-template-columns:1fr}}
 @media (max-width:900px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.mods{grid-template-columns:1fr}}
-.price .nm{display:block;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.16em;color:var(--lime);margin-bottom:16px}
+.price .nm{display:block;font-weight:600;font-size:12px;letter-spacing:.16em;color:var(--lime);margin-bottom:16px}
 .price .num{font-size:clamp(44px,5.5vw,68px);font-weight:700;line-height:1;white-space:nowrap}
-.price .num span{font-family:"Space Mono",monospace;font-size:16px;color:var(--dim);font-weight:400;margin-left:8px}
+.price .num span{font-weight:600;font-size:16px;color:var(--dim);font-weight:400;margin-left:8px}
 .price .cd2{color:var(--dim);font-size:15px;margin-top:12px}
 .plist{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-direction:column;gap:10px}
 .plist li{font-size:16px;color:var(--mut);display:flex;gap:12px}
-.plist li:before{content:"→";color:var(--lime);font-family:"Space Mono",monospace}
+.plist li:before{content:"→";color:var(--lime);font-weight:600}
 .pfoot{font-size:15px;color:var(--dim);margin:20px 0 0;border-top:1px solid var(--line);padding-top:18px}
 .pfoot strong{color:var(--ink)}
 .fin{text-align:center}
@@ -193,10 +193,10 @@ nav .pill{font-size:14px;padding:11px 18px;min-height:44px}
 .fin .alt{margin-top:18px;font-size:15px;color:var(--dim)}
 .bd{background:var(--card);border-radius:22px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
 @media (max-width:760px){.bd{grid-template-columns:1fr}}
-.bd .free{display:inline-block;background:var(--lime);color:var(--bg);font-family:"Space Mono",monospace;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:16px}
+.bd .free{display:inline-block;background:var(--lime);color:var(--bg);font-weight:600;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:16px}
 .bd h2{font-size:clamp(26px,3vw,36px);margin-bottom:14px}
 .bd p{margin:0;font-size:16px;line-height:1.6;color:var(--mut);max-width:620px}
-.bd .line{font-family:"Space Mono",monospace;font-size:13px;color:var(--dim);margin-top:16px}
+.bd .line{font-weight:600;font-size:13px;color:var(--dim);margin-top:16px}
 footer{border-top:1px solid var(--line);padding:28px clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-size:14px;color:var(--dim)}
 footer a{color:var(--dim);text-decoration:none}footer a:hover{color:var(--lime)}
 footer nav{gap:12px 22px;font-size:14px;flex-wrap:wrap}
@@ -240,7 +240,7 @@ def page(lang, d):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#141e26">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head>
 <body>
