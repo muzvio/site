@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,
 a{color:var(--lime)}a:hover{color:#e6ff80}
 img,video,iframe{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
-.wrap{max-width:1240px;margin:0 auto;padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
+.wrap{max-width:1440px;margin:0 auto;padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
 h1,h2,h3{margin:0}
 h2{font-size:clamp(34px,4.4vw,56px);line-height:1.02;font-weight:700;letter-spacing:-.01em}
 .kick{font-family:"Space Mono",monospace;color:var(--lime);font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:16px}
@@ -85,19 +85,36 @@ nav .pill{font-size:14px;padding:11px 18px;min-height:44px}
 .fc{background:var(--card);border-top:0;border-radius:18px;padding:28px}
 .fc p{margin:0;font-size:17px;line-height:1.6}
 
-/* resona */
-.res{position:relative;margin-top:4px;border-radius:22px;overflow:hidden;min-height:clamp(440px,52vw,620px);display:flex;align-items:flex-end;isolation:isolate}
-.res img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.res:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,14,20,.88) 0%,rgba(10,14,20,.55) 45%,rgba(10,14,20,0) 75%)}
-@media (max-width:760px){.res:after{background:linear-gradient(180deg,rgba(10,14,20,.05) 0%,rgba(10,14,20,.82) 38%,rgba(10,14,20,.94) 100%)}}
-.res .in{padding:clamp(28px,5vw,64px);max-width:600px}
-.res h2{font-size:clamp(48px,7vw,96px);letter-spacing:.02em}
-.res .by{display:block;font-family:"Space Mono",monospace;font-size:13px;font-weight:400;letter-spacing:.3em;margin-top:8px}
-.res p{font-size:18px;line-height:1.6;margin:14px 0 0}
-.res .lead{font-size:clamp(22px,2.4vw,30px);line-height:1.25;color:var(--ink);margin-top:22px}
-.also{margin:18px 0 0;font-size:15px}.also a{text-decoration:none}
-
-/* split (mentoring, about) */
+/* experiences – full-bleed */
+.xp{position:relative;min-height:clamp(560px,88vh,920px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:#0a0e14}
+.xp-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.xp:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,14,20,.9) 0%,rgba(10,14,20,.55) 40%,rgba(10,14,20,0) 70%),linear-gradient(180deg,var(--bg) 0%,rgba(10,14,20,0) 18%,rgba(10,14,20,0) 75%,var(--bg2) 100%)}
+@media (max-width:760px){.xp:after{background:linear-gradient(180deg,rgba(10,14,20,.1) 0%,rgba(10,14,20,.8) 45%,rgba(10,14,20,.95) 100%)}}
+.xp-in{width:100%;padding-top:120px;padding-bottom:clamp(56px,8vw,120px)}
+.xp-txt{max-width:620px}
+.xp h2{font-size:clamp(56px,8vw,120px);line-height:.92;letter-spacing:-.01em}
+.xp .by{display:block;font-family:"Space Mono",monospace;font-size:13px;font-weight:400;letter-spacing:.3em;margin-top:12px}
+.xp .lead{font-size:clamp(24px,2.6vw,34px);line-height:1.2;margin:26px 0 0}
+.xp .muted{font-size:18px;line-height:1.6;margin:12px 0 0}
+/* mentoring – full-bleed photo + text */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.duo-pic{width:100%;height:100%;min-height:560px;object-fit:cover}
+.duo-txt{padding:clamp(48px,6vw,112px) clamp(20px,5vw,96px);display:flex;flex-direction:column;justify-content:center;max-width:760px}
+.duo-txt h2{margin-bottom:22px}
+.duo-txt p{margin:0 0 8px;font-size:18px;line-height:1.65}
+.duo-txt .ticks{margin-top:20px}
+@media (max-width:900px){.duo{grid-template-columns:1fr}.duo-pic{min-height:0;aspect-ratio:3/2;height:auto}}
+/* about */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+@media (max-width:900px){.ab{grid-template-columns:1fr}}
+.ab-q{font-size:clamp(40px,5.5vw,80px);line-height:1.02;font-weight:700;letter-spacing:-.02em;margin:0;position:sticky;top:40px}
+.ab-q em{font-style:normal;color:var(--lime)}
+@media (max-width:900px){.ab-q{position:static}}
+.ab-txt p{margin:0 0 18px;font-size:18px;line-height:1.7;color:var(--mut);max-width:620px}
+.ab-txt a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lime)}
+.ab-txt .ab-end{margin-top:36px;font-size:clamp(24px,2.4vw,32px);line-height:1.25;font-weight:700;color:var(--ink)}
+.ab-end span{display:block;color:var(--lime)}
+/* split */
 .split{display:flex;flex-wrap:wrap;gap:clamp(32px,6vw,88px);align-items:flex-start}
 .split>*{flex:1 1 420px;min-width:0}
 .split p{margin:0 0 16px;font-size:18px;line-height:1.65}
@@ -176,8 +193,8 @@ footer nav{gap:12px 22px;font-size:14px;flex-wrap:wrap}
 <div class="rel">
 <!-- RELEASES:START -->
 <a class="rc hi" href="https://www.beatport.com/release/mysterium/7646674" target="_blank" rel="noopener"><span class="cov ph" aria-hidden="true">M</span><span class="body"><span class="badge">#9 Beatport</span><span class="lab">Ray Of Light Records · Dec 2026</span><h3>Mysterium</h3><span class="type">Jochem Hamerling – Muzvio’s Broken Remix · No. 9 Breaks / UK Bass releases</span><span class="go">Beatport ↗</span></span></a>
-<a class="rc" href="https://www.beatport.com/release/iris/7594435" target="_blank" rel="noopener"><span class="cov ph" aria-hidden="true">I</span><span class="body"><span class="lab">Ray Of Light Records · Nov 2026</span><h3>Iris</h3><span class="type">Muzvio</span><span class="go">Beatport ↗</span></span></a>
-<a class="rc" href="https://www.beatport.com/release/hammer/7529113" target="_blank" rel="noopener"><span class="cov ph" aria-hidden="true">H</span><span class="body"><span class="lab">JourneyDeep Records · Nov 2026</span><h3>Hammer</h3><span class="type">Muzvio</span><span class="go">Beatport ↗</span></span></a>
+<a class="rc" href="https://www.beatport.com/release/iris/7594435" target="_blank" rel="noopener"><span class="cov ph" aria-hidden="true">I</span><span class="body"><span class="lab">Ray Of Light Records · Nov 2026</span><h3>Iris</h3><span class="type">Release</span><span class="go">Beatport ↗</span></span></a>
+<a class="rc" href="https://www.beatport.com/release/hammer/7529113" target="_blank" rel="noopener"><span class="cov ph" aria-hidden="true">H</span><span class="body"><span class="lab">JourneyDeep Records · Nov 2026</span><h3>Hammer</h3><span class="type">Release</span><span class="go">Beatport ↗</span></span></a>
 <a class="rc hi" href="https://www.beatport.com/track/no-design/28634496" target="_blank" rel="noopener"><span class="cov ph" aria-hidden="true">N</span><span class="body"><span class="badge">#3 Beatport</span><span class="lab">Sounds Of Earth · May 2026</span><h3>No Design</h3><span class="type">EP · No. 3 on the Progressive House chart</span><span class="go">Beatport ↗</span></span></a>
 <!-- RELEASES:END -->
 </div>
@@ -188,18 +205,19 @@ footer nav{gap:12px 22px;font-size:14px;flex-wrap:wrap}
 <p class="also"><a href="https://open.spotify.com/artist/4gXrxhuALLB3iqkmfM5iqs" target="_blank" rel="noopener">Follow MUZVIO on Spotify ↗</a></p>
 </div></section>
 
-<section id="experiences" class="sec dark"><div class="wrap">
+<section id="experiences" class="xp">
+<img class="xp-bg" src="img/resona-poster.jpg" alt="" width="1600" height="900" loading="lazy">
+<video class="xp-bg" muted loop playsinline preload="none" poster="img/resona-poster.jpg" data-src="https://resona.muzvio.com/media/hero-loop.mp4" aria-label="RESONA in action (silent loop)"></video>
+<div class="wrap xp-in">
+<div class="xp-txt">
 <div class="kick">Experiences</div>
-<div class="res">
-<img src="img/gallery-cyan.jpg" alt="A visitor standing in a room of cyan, pink and yellow projected light" loading="lazy" width="1600" height="900">
-<div class="in">
 <h2>RESONA<span class="by">by MUZVIO</span></h2>
 <p class="lead">A room you can play like an instrument.</p>
 <p class="muted">An interactive audiovisual installation where movement becomes part of the music.</p>
 <div class="btns"><a class="pill lime" href="https://resona.muzvio.com/">Discover RESONA →</a></div>
 </div>
 </div>
-</div></section>
+</section>
 
 <section id="performance" class="sec"><div class="wrap">
 <div class="head"><div><div class="kick">Performance</div><h2>Performance</h2></div><p>From a club booth to a quiet afternoon with a book. Each one built around original music.</p></div>
@@ -211,28 +229,32 @@ footer nav{gap:12px 22px;font-size:14px;flex-wrap:wrap}
 <div class="btns"><a class="pill lime" href="mailto:sam@muzvio.com?subject=Booking%20request">Book a set</a><a class="pill ghost" href="https://www.instagram.com/muzvio/">Upcoming dates on Instagram</a></div>
 </div></section>
 
-<section id="mentoring" class="sec dark"><div class="wrap split">
-<div>
+<section id="mentoring" class="duo dark">
+<img class="duo-pic" src="img/mentoring-1.jpg" alt="A mentoring session in the MUZVIO studio, two people working in Ableton" width="1536" height="1067" loading="lazy">
+<div class="duo-txt">
 <div class="kick">Mentoring</div>
 <h2>Everyone gets stuck sometimes. Time to keep going.</h2>
 <p class="muted">1-on-1 producer mentoring: 60 minutes a week, live, in person, on your own material. Not a software course. The same process behind my own releases.</p>
-<div class="btns"><a class="pill lime" href="mentoring-en">Mentoring details</a><a class="pill ghost" href="mentoring" hreflang="hu" lang="hu">Magyarul</a></div>
-</div>
 <ul class="ticks">
 <li>Producers: arrangement, structure and the calls that finish a track</li>
 <li>Vocalists: comping, tuning, effects, fitting it into a track</li>
 <li>Rappers &amp; beatmakers: your own beats and workflow</li>
 <li>79,000 Ft / month · 4 sessions, or a single 60-minute session for 20,000 Ft</li>
 </ul>
-</div></section>
+<div class="btns"><a class="pill lime" href="mentoring-en">Mentoring details</a><a class="pill ghost" href="mentoring" hreflang="hu" lang="hu">Magyarul</a></div>
+</div>
+</section>
 
-<section id="about" class="sec"><div class="wrap split">
-<p class="about-q">Regular guy doing <em>irregular</em> things.</p>
-<div>
+<section id="about" class="sec"><div class="wrap ab">
+<p class="ab-q">Regular guy doing <em>irregular</em> music.</p>
+<div class="ab-txt">
 <div class="kick">About</div>
-<p class="muted">MUZVIO is Sam, a producer from Debrecen, Hungary, making progressive house and progressive breaks.</p>
-<p class="muted">The music gets made in the gaps, between running a small business and family life. Somehow that turned into releases on Sounds Of Earth, Capital Heaven, Ray Of Light and JourneyDeep, a No. 3 on Beatport’s Progressive House chart, and, most recently, a room where the audience plays the music.</p>
-<p class="muted">The idea behind all of it is simple: music you feel before you think about it.</p>
+<p>I’m Sam, a music producer from Debrecen, Hungary. A fairly ordinary guy with a family, a small business and a curiosity for sound that has been with me since 2009.</p>
+<p>MUZVIO is where that curiosity takes shape. Mostly through electronica, progressive breaks and progressive house, but sometimes through live performances, audiovisual experiments and things that don’t quite fit into a particular category.</p>
+<p>I’ve always found it fascinating how the same piece of music can mean something entirely different to each person. We bring our own memories, emotions and experiences to what we hear. In a way, the listener completes the music.</p>
+<p>That’s also the idea behind <a href="https://resona.muzvio.com/">RESONA by MUZVIO</a>, an interactive audiovisual installation where the audience becomes part of the composition itself.</p>
+<p>I don’t want to tell you what to feel or how to interpret any of it. That’s entirely up to you.</p>
+<p class="ab-end">Not about me. For you.<span>Music. Yours to feel.</span></p>
 </div>
 </div></section>
 
@@ -320,6 +342,17 @@ if(!still){
  if('IntersectionObserver' in window){new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!run){run=true;loop()}else if(!v){run=false}}).observe(c)}
  loop();
 }
+})();
+</script>
+<script>
+// RESONA háttérvideó: csak akkor tölt be, amikor a szekció közel ér a képernyőhöz
+(function(){
+var v=document.querySelector('.xp video');if(!v)return;
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still||!('IntersectionObserver' in window)){v.remove();return}
+var io=new IntersectionObserver(function(e){e.forEach(function(x){
+ if(x.isIntersecting){if(!v.src){v.src=v.dataset.src}v.play().catch(function(){})}else if(v.src){v.pause()}
+})},{rootMargin:'300px 0px'});io.observe(v);
 })();
 </script>
 <script>

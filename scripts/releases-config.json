@@ -2,13 +2,34 @@
   "_help": {
     "latest_count": "Hány legfrissebb megjelenés jelenjen meg automatikusan.",
     "pinned": "Cím alapján mindig kint lévő megjelenések (pl. a No Design). Ha épp a legfrissebbek között van, nem duplázódik.",
-    "extras": "Cím szerint kézi kiegészítések: badge = a sárga címke, note = a kártya alsó sora (ha üres, automatikus)."
+    "extras": "Cím szerint kézi kiegészítések: badge = a sárga címke, note = a kártya alsó sora (ha üres, automatikus).",
+    "beatport": "Cím szerint a pontos Beatport-link. Ha egy címhez nincs itt link, a kártya a Beatport keresőjére mutat.",
+    "labels": "Cím szerint a kiadó neve (az Apple katalógusa nem adja meg)."
   },
-  "artist_url": "https://www.beatport.com/artist/muzvio/1056226",
+  "artist_name": "Muzvio",
+  "countries": ["HU", "US"],
   "latest_count": 3,
   "pinned": ["No Design"],
   "extras": {
     "Mysterium": {"badge": "#9 Beatport", "note": "Jochem Hamerling – Muzvio’s Broken Remix · No. 9 Breaks / UK Bass releases"},
     "No Design": {"badge": "#3 Beatport", "note": "EP · No. 3 on the Progressive House chart"}
+  },
+  "beatport": {
+    "Mysterium": "https://www.beatport.com/release/mysterium/7646674",
+    "Iris": "https://www.beatport.com/release/iris/7594435",
+    "Hammer": "https://www.beatport.com/release/hammer/7529113",
+    "No Design": "https://www.beatport.com/track/no-design/28634496",
+    "Til The Morning Comes": "https://www.beatport.com/track/til-the-morning-comes/28581867",
+    "Tension": "https://www.beatport.com/track/tension/28671442",
+    "Space Serpent": "https://www.beatport.com/track/space-serpent/23105680"
+  },
+  "labels": {
+    "Mysterium": "Ray Of Light Records",
+    "Iris": "Ray Of Light Records",
+    "Hammer": "JourneyDeep Records",
+    "No Design": "Sounds Of Earth",
+    "Til The Morning Comes": "Capital Heaven",
+    "Tension": "Ray Of Light Records",
+    "Space Serpent": "Ray Of Light Records"
   }
 }

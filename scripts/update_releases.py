@@ -1,99 +1,107 @@
 #!/usr/bin/env python3
 """MUZVIO – a főoldal "Latest releases" kártyáinak automatikus frissítése.
 
-1. Letölti a Beatport előadói oldal megjelenés-listáját (a Next.js __NEXT_DATA__ JSON-ból).
-2. Kiválasztja a legfrissebb N megjelenést + a kitűzötteket (releases-config.json).
-3. Az index.html-ben a <!-- RELEASES:START --> és <!-- RELEASES:END --> közé legenerálja a kártyákat.
+Forrás: az Apple Music / iTunes nyilvános katalógusa (nem kell hozzá kulcs). Minden olyan
+megjelenést megtalál, ahol a "Muzvio" név az előadók között vagy a szám címében (remix) szerepel.
+A borítókat letölti az img/releases/ mappába, így az oldal a saját tárhelyéről, azonnal tölti be őket.
 
-Ha a Beatport nem elérhető vagy megváltozik a szerkezete, a korábbi scripts/releases.json-ból
-generál, így az oldal sosem marad üresen. Használat:
+A kártyák a Beatportra mutatnak: ha a releases-config.json "beatport" részében van pontos link,
+azt használja, különben a Beatport keresőjét az adott címre.
+
     python scripts/update_releases.py            # letöltés + generálás
     python scripts/update_releases.py --offline  # csak a mentett releases.json-ból
 """
 import datetime as dt
 import html
+import io
 import json
 import pathlib
 import re
 import sys
+import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "scripts" / "releases-config.json"
 CACHE = ROOT / "scripts" / "releases.json"
 INDEX = ROOT / "index.html"
+COVERS = ROOT / "img" / "releases"
 START, END = "<!-- RELEASES:START -->", "<!-- RELEASES:END -->"
-UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
-DATE_KEYS = ("new_release_date", "publish_date", "release_date", "encoded_date")
+UA = "muzvio.com release updater (+https://muzvio.com)"
+SUFFIX = re.compile(r"\s+-\s+(Single|EP)$", re.I)
 
 
-def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en"})
+def get(url, binary=False):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8", "replace")
+        data = r.read()
+    return data if binary else json.loads(data.decode("utf-8"))
 
 
-def next_data(page):
-    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
-    if not m:
-        raise ValueError("no __NEXT_DATA__ on page")
-    return json.loads(m.group(1))
-
-
-def walk(o):
-    if isinstance(o, dict):
-        yield o
-        for v in o.values():
-            yield from walk(v)
-    elif isinstance(o, list):
-        for v in o:
-            yield from walk(v)
-
-
-def names(lst):
-    return [a.get("name", "") for a in (lst or []) if isinstance(a, dict)]
-
-
-def parse_releases(data):
-    """Minden olyan objektum, ami Beatport-megjelenésnek néz ki."""
-    out = {}
-    for d in walk(data):
-        if not (isinstance(d.get("id"), int) and isinstance(d.get("name"), str)
-                and isinstance(d.get("slug"), str) and isinstance(d.get("label"), dict)):
-            continue
-        date = next((str(d[k])[:10] for k in DATE_KEYS if d.get(k)), "")
-        if not re.match(r"\d{4}-\d{2}-\d{2}$", date):
-            continue
-        img = d.get("image") or {}
-        cover = img.get("uri") or img.get("dynamic_uri") or ""
-        cover = re.sub(r"/image_size/\d+x\d+/", "/image_size/500x500/", cover)
-        cover = cover.replace("{w}x{h}", "500x500")
-        artists = names(d.get("artists"))
-        out[d["id"]] = {
-            "id": d["id"],
-            "title": d["name"],
-            "artists": ", ".join(artists),
-            "muzvio_main": any(a.lower() == "muzvio" for a in artists),
-            "label": d["label"].get("name", ""),
-            "date": date,
-            "url": f"https://www.beatport.com/release/{d['slug']}/{d['id']}",
-            "cover": cover if cover.startswith("https://") else "",
-        }
-    return sorted(out.values(), key=lambda r: r["date"], reverse=True)
-
-
-def scrape(cfg):
-    base = cfg["artist_url"].rstrip("/")
-    rels = []
-    for url in (base + "/releases?per_page=50", base):
+def itunes_releases(name, countries):
+    """Albumok/kislemezek, amelyeken a név előadóként vagy a számcímben (remix) szerepel."""
+    found = {}
+    key = name.lower()
+    for country in countries:
+        q = urllib.parse.urlencode({"term": name, "entity": "song", "limit": 200, "country": country})
         try:
-            rels = parse_releases(next_data(fetch(url)))
+            res = get("https://itunes.apple.com/search?" + q).get("results", [])
         except Exception as e:  # noqa: BLE001
-            print(f"warning: {url}: {e}", file=sys.stderr)
-        if rels:
+            print(f"warning: iTunes {country}: {e}", file=sys.stderr)
+            continue
+        for s in res:
+            artist = s.get("artistName", "")
+            track = s.get("trackName", "")
+            if key not in artist.lower() and key not in track.lower():
+                continue
+            cid = s.get("collectionId")
+            if not cid or cid in found:
+                continue
+            title = SUFFIX.sub("", s.get("collectionName", ""))
+            kind = (SUFFIX.search(s.get("collectionName", "")) or [None, ""])[1]
+            date = (s.get("releaseDate") or "")[:10]
+            if not re.match(r"\d{4}-\d{2}-\d{2}$", date):
+                continue
+            art = s.get("artworkUrl100", "")
+            found[cid] = {
+                "id": cid,
+                "title": title,
+                "artists": s.get("collectionArtistName") or artist,
+                "muzvio_main": key in artist.lower(),
+                "remix": track if key not in artist.lower() else "",
+                "kind": kind or ("Album" if (s.get("trackCount") or 0) > 6 else "EP" if (s.get("trackCount") or 0) > 2 else "Single"),
+                "label": "",
+                "date": date,
+                "art": re.sub(r"/\d+x\d+bb\.", "/600x600bb.", art),
+                "cover": "",
+            }
+        if found:
             break
-    return rels
+    return sorted(found.values(), key=lambda r: r["date"], reverse=True)
+
+
+def save_cover(r):
+    """Letölti és 600 px-es JPEG-ként elmenti a borítót. Visszaadja a relatív útvonalat."""
+    if not r.get("art"):
+        return ""
+    path = COVERS / f"{r['id']}.jpg"
+    if path.exists():
+        return f"img/releases/{path.name}"
+    try:
+        raw = get(r["art"], binary=True)
+        try:
+            from PIL import Image
+            im = Image.open(io.BytesIO(raw)).convert("RGB")
+            im.thumbnail((600, 600))
+            COVERS.mkdir(parents=True, exist_ok=True)
+            im.save(path, "JPEG", quality=82, optimize=True, progressive=True)
+        except ImportError:
+            COVERS.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+        return f"img/releases/{path.name}"
+    except Exception as e:  # noqa: BLE001
+        print(f"warning: cover {r['title']}: {e}", file=sys.stderr)
+        return ""
 
 
 def pick(rels, cfg):
@@ -109,26 +117,31 @@ def pick(rels, cfg):
     return chosen
 
 
-def month(date):
-    d = dt.date.fromisoformat(date)
-    return d.strftime("%b %Y")
+def beatport_url(r, cfg):
+    links = {k.lower(): v for k, v in cfg.get("beatport", {}).items()}
+    if r["title"].lower() in links:
+        return links[r["title"].lower()]
+    return "https://www.beatport.com/search?q=" + urllib.parse.quote(f"{r['title']} Muzvio")
 
 
-def card(r, extra):
+def card(r, extra, cfg):
     e = html.escape
     badge = extra.get("badge", "")
     if extra.get("note"):
         note = extra["note"]
-    elif r["muzvio_main"]:
-        note = r["artists"]
+    elif r.get("remix"):
+        m = re.search(r"\(([^)]*muzvio[^)]*)\)", r["remix"], re.I)
+        note = f"{r['artists']} · {m.group(1) if m else 'Muzvio remix'}"
     else:
-        note = f"{r['artists']} · Muzvio remix"
-    cover = (f'<img class="cov" src="{e(r["cover"])}" alt="" loading="lazy" width="500" height="500">'
+        note = r.get("kind") or "Release"
+    when = dt.date.fromisoformat(r["date"]).strftime("%b %Y")
+    lab = f"{r['label']} · {when}" if r.get("label") else when
+    cover = (f'<img class="cov" src="{e(r["cover"])}" alt="{e(r["title"])} cover" width="600" height="600" decoding="async">'
              if r.get("cover") else f'<span class="cov ph" aria-hidden="true">{e(r["title"][:1])}</span>')
-    return (f'<a class="rc{" hi" if badge else ""}" href="{e(r["url"])}" target="_blank" rel="noopener">'
+    return (f'<a class="rc{" hi" if badge else ""}" href="{e(beatport_url(r, cfg))}" target="_blank" rel="noopener">'
             f'{cover}<span class="body">'
             + (f'<span class="badge">{e(badge)}</span>' if badge else "")
-            + f'<span class="lab">{e(r["label"])} · {month(r["date"])}</span>'
+            + f'<span class="lab">{e(lab)}</span>'
             f'<h3>{e(r["title"])}</h3><span class="type">{e(note)}</span>'
             f'<span class="go">Beatport ↗</span></span></a>')
 
@@ -136,26 +149,32 @@ def card(r, extra):
 def main():
     cfg = json.loads(CONFIG.read_text())
     offline = "--offline" in sys.argv
-    rels = [] if offline else scrape(cfg)
-    scraped = bool(rels)
-    if scraped:
+    old = json.loads(CACHE.read_text())["releases"] if CACHE.exists() else []
+    rels = [] if offline else itunes_releases(cfg.get("artist_name", "Muzvio"), cfg.get("countries", ["HU", "US"]))
+    fetched = bool(rels)
+    if fetched:
+        labels = {r["title"].lower(): r.get("label", "") for r in old}
+        labels.update({k.lower(): v for k, v in cfg.get("labels", {}).items()})
+        for r in rels:
+            r["label"] = labels.get(r["title"].lower(), "")
+        for r in pick(rels, cfg):
+            r["cover"] = save_cover(r)
         CACHE.write_text(json.dumps({"_comment": "Generated by scripts/update_releases.py",
                                      "updated": dt.date.today().isoformat(),
                                      "releases": rels}, ensure_ascii=False, indent=1) + "\n")
     else:
-        rels = json.loads(CACHE.read_text())["releases"]
+        rels = old
         if not offline:
-            print("warning: Beatport scrape failed, using cached releases.json", file=sys.stderr)
+            print("warning: release lookup failed, using cached releases.json", file=sys.stderr)
 
     extras = {k.lower(): v for k, v in cfg.get("extras", {}).items()}
-    cards = "\n".join(card(r, extras.get(r["title"].lower(), {})) for r in pick(rels, cfg))
+    cards = "\n".join(card(r, extras.get(r["title"].lower(), {}), cfg) for r in pick(rels, cfg))
     page = INDEX.read_text()
     a, b = page.index(START) + len(START), page.index(END)
     INDEX.write_text(page[:a] + "\n" + cards + "\n" + page[b:])
     n = cards.count('class="rc')
-    print(("scraped" if scraped else "cached") + f": {len(rels)} releases, wrote {n} cards")
-    # a GitHub Actions összefoglalóban látszódjon, ha a Beatport nem jött le
-    return 0 if (scraped or offline) else 2
+    print(("fetched" if fetched else "cached") + f": {len(rels)} releases, wrote {n} cards")
+    return 0 if (fetched or offline) else 2
 
 
 if __name__ == "__main__":
