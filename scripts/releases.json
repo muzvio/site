@@ -1,0 +1,10 @@
+{
+  "_comment": "Ezt a fájlt a scripts/update_releases.py írja felül naponta a Beatport alapján. Kézzel a releases-config.json-t szerkeszd.",
+  "updated": "2026-12-07",
+  "releases": [
+    {"id": 7646674, "title": "Mysterium", "artists": "Jochem Hamerling", "muzvio_main": false, "label": "Ray Of Light Records", "date": "2026-12-01", "url": "https://www.beatport.com/release/mysterium/7646674", "cover": ""},
+    {"id": 7594435, "title": "Iris", "artists": "Muzvio", "muzvio_main": true, "label": "Ray Of Light Records", "date": "2026-11-13", "url": "https://www.beatport.com/release/iris/7594435", "cover": ""},
+    {"id": 7529113, "title": "Hammer", "artists": "Muzvio", "muzvio_main": true, "label": "JourneyDeep Records", "date": "2026-11-06", "url": "https://www.beatport.com/release/hammer/7529113", "cover": ""},
+    {"id": 0, "title": "No Design", "artists": "Muzvio", "muzvio_main": true, "label": "Sounds Of Earth", "date": "2026-05-22", "url": "https://www.beatport.com/track/no-design/28634496", "cover": ""}
+  ]
+}

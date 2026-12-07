@@ -1,0 +1,14 @@
+{
+  "_help": {
+    "latest_count": "Hány legfrissebb megjelenés jelenjen meg automatikusan.",
+    "pinned": "Cím alapján mindig kint lévő megjelenések (pl. a No Design). Ha épp a legfrissebbek között van, nem duplázódik.",
+    "extras": "Cím szerint kézi kiegészítések: badge = a sárga címke, note = a kártya alsó sora (ha üres, automatikus)."
+  },
+  "artist_url": "https://www.beatport.com/artist/muzvio/1056226",
+  "latest_count": 3,
+  "pinned": ["No Design"],
+  "extras": {
+    "Mysterium": {"badge": "#9 Beatport", "note": "Jochem Hamerling – Muzvio’s Broken Remix · No. 9 Breaks / UK Bass releases"},
+    "No Design": {"badge": "#3 Beatport", "note": "EP · No. 3 on the Progressive House chart"}
+  }
+}
