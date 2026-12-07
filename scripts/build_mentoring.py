@@ -239,8 +239,9 @@ def page(lang, d):
 <meta property="og:image" content="https://muzvio.com/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#141e26">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
 <style>{CSS}</style>
 </head>
 <body>
@@ -313,7 +314,7 @@ def page(lang, d):
 </main>
 <footer>
 <span>© 2026 MUZVIO</span>
-<nav aria-label="Footer"><a href="/">muzvio.com</a><a href="https://www.instagram.com/muzvio/">Instagram</a><a href="https://open.spotify.com/artist/4gXrxhuALLB3iqkmfM5iqs">Spotify</a><a href="https://www.beatport.com/artist/muzvio/1056226">Beatport</a><a href="https://resona.muzvio.com/">RESONA</a></nav>
+<nav aria-label="Footer"><a href="/">muzvio.com</a><a href="https://www.instagram.com/muzvio/">Instagram</a><a href="https://open.spotify.com/artist/4gXrxhuALLB3iqkmfM5iqs">Spotify</a><a href="https://www.beatport.com/artist/muzvio/1056226">Beatport</a><a href="https://resona.muzvio.com/">RESONA</a><a href="/privacy">Privacy</a></nav>
 </footer>
 <script>
 (function(){{
