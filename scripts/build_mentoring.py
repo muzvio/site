@@ -314,7 +314,7 @@ def page(lang, d):
 </main>
 <footer>
 <span>© 2026 MUZVIO</span>
-<nav aria-label="Footer"><a href="/">muzvio.com</a><a href="https://www.instagram.com/muzvio/">Instagram</a><a href="https://open.spotify.com/artist/4gXrxhuALLB3iqkmfM5iqs">Spotify</a><a href="https://www.beatport.com/artist/muzvio/1056226">Beatport</a><a href="https://resona.muzvio.com/">RESONA</a><a href="/privacy">Privacy</a></nav>
+<nav aria-label="Footer"><a href="/">muzvio.com</a><a href="https://www.instagram.com/muzvio/">Instagram</a><a href="https://open.spotify.com/artist/4gXrxhuALLB3iqkmfM5iqs">Spotify</a><a href="https://www.beatport.com/artist/muzvio/1056226">Beatport</a><a href="https://resona.muzvio.com/">RESONA</a><a href="/privacy">Privacy &amp; legal</a></nav>
 </footer>
 <script>
 (function(){{
