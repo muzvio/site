@@ -50,7 +50,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r index.html mentoring.html mentoring-en.html og-image.jpg CNAME img _site/
+          cp -r index.html 404.html mentoring.html mentoring-en.html og-image.jpg CNAME img _site/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
